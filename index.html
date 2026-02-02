@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dinuka Rathnayake | Portfolio</title>
+    
+    <!-- 
+        Tailwind CSS: 
+        Used for rapid, responsive styling and the "Pitch Black" UI.
+    -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 
+        FontAwesome:
+        Icons for UI elements (hamburger, close, camera, social media).
+    -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- 
+        Google Fonts:
+        'Great Vibes': For the "Nature Beauty" signature look for your name.
+        'Inter': For the clean, modern Play Store-like UI text.
+    -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CUSTOM FONTS --- */
+        .font-nature {
+            font-family: 'Great Vibes', cursive;
+        }
+        .font-ui {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* --- COLORS --- */
+        body {
+            background-color: #000000; /* Pure Pitch Black */
+            color: #ffffff;
+        }
+
+        /* --- MASONRY LAYOUT UTILITY --- */
+        /* This creates the "Google Photos" style layout where images keep their aspect ratio.
+           CSS Columns allow items to fit naturally without rigid grid rows. */
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 1.5rem;
+        }
+        @media (min-width: 640px) {
+            .masonry-grid { column-count: 2; }
+        }
+        @media (min-width: 1024px) {
+            .masonry-grid { column-count: 3; }
+        }
+        
+        /* Prevent items from splitting across columns */
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- HOVER ANIMATIONS --- */
+        /* Zoom image on hover */
+        .img-hover-zoom {
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .group:hover .img-hover-zoom {
+            transform: scale(1.05);
+        }
+
+        /* --- SIDEBAR TRANSITION --- */
+        #sidebar {
+            transition: transform 0.3s ease-in-out;
+        }
+
+        /* --- SCROLLBAR --- */
+        /* Thin, dark scrollbar to match the pitch black theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        
+        /* Floating Button Animation */
+        .animate-bounce-slow {
+            animation: bounce 3s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(-5%); }
+            50% { transform: translateY(5%); }
+        }
+    </style>
+</head>
+<body class="font-ui antialiased overflow-x-hidden selection:bg-white selection:text-black">
+
+    <!-- =========================
+         SIDEBAR NAVIGATION
+         Fixed on left for desktop, hidden drawer for mobile.
+    ========================== -->
+    <!-- Overlay (Mobile Only - lg:hidden) -->
+    <div id="sidebar-overlay" onclick="toggleMenu()" class="fixed inset-0 bg-black/90 z-40 hidden backdrop-blur-sm transition-opacity lg:hidden"></div>
+    
+    <!-- Sidebar 
+         Mobile: Hidden (-translate-x-full) by default
+         Desktop (lg): Always visible (translate-x-0) 
+    -->
+    <nav id="sidebar" class="fixed top-0 left-0 h-full w-72 bg-neutral-900/50 backdrop-blur-md z-50 transform -translate-x-full lg:translate-x-0 border-r border-neutral-800 shadow-2xl flex flex-col justify-between">
+        <div class="p-8">
+            <!-- Close Button (Mobile Only) -->
+            <button onclick="toggleMenu()" class="text-white hover:text-gray-400 mb-8 float-right transition-colors lg:hidden">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+            
+            <!-- Logo area for Desktop sidebar -->
+            <div class="mt-8 mb-12 hidden lg:block">
+                <!-- Using the "Nature Beauty" font here for branding -->
+                <h2 class="font-nature text-4xl text-white">Dinuka</h2>
+            </div>
+
+            <div class="mt-10 lg:mt-0 space-y-3">
+                <!-- Navigation Items -->
+                <!-- Play Store style: simple, rounded hover effects -->
+                <a href="#" onclick="closeMenuOnMobile()" class="flex items-center gap-4 px-4 py-3 rounded-full text-white bg-neutral-800 font-semibold transition-all shadow-md shadow-black/50">
+                    <i class="fas fa-home w-6 text-center"></i> Home
+                </a>
+                <a href="#graphics" onclick="closeMenuOnMobile()" class="flex items-center gap-4 px-4 py-3 rounded-full text-gray-400 hover:text-white hover:bg-neutral-800 transition-all">
+                    <i class="fas fa-pen-nib w-6 text-center"></i> Graphic Design
+                </a>
+                <a href="#photography" onclick="closeMenuOnMobile()" class="flex items-center gap-4 px-4 py-3 rounded-full text-gray-400 hover:text-white hover:bg-neutral-800 transition-all">
+                    <i class="fas fa-camera w-6 text-center"></i> Photography
+                </a>
+                <a href="#contact" onclick="closeMenuOnMobile()" class="flex items-center gap-4 px-4 py-3 rounded-full text-gray-400 hover:text-white hover:bg-neutral-800 transition-all">
+                    <i class="fas fa-address-card w-6 text-center"></i> Contact
+                </a>
+            </div>
+        </div>
+
+        <!-- Sidebar Footer -->
+        <div class="p-6 text-xs text-neutral-500 text-center border-t border-neutral-800">
+            <p>Built for GitHub Pages</p>
+            &copy; 2026 Dinuka Rathnayake
+        </div>
+    </nav>
+
+    <!-- =========================
+         MAIN CONTENT WRAPPER
+         Pushes content to the right on desktop to make room for sidebar (lg:ml-72)
+    ========================== -->
+    <div class="lg:ml-72 transition-all duration-300 min-h-screen flex flex-col">
+
+        <!-- =========================
+             HEADER
+        ========================== -->
+        <header class="w-full py-6 px-6 flex items-center justify-between sticky top-0 bg-black/80 backdrop-blur-xl z-30 border-b border-neutral-900">
+            <!-- Hamburger Menu (Mobile Only) -->
+            <button onclick="toggleMenu()" class="text-white p-2 hover:bg-neutral-800 rounded-full transition-colors lg:hidden">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+
+            <!-- Name / Logo (Centered) -->
+            <div class="text-center flex-1 lg:text-left lg:pl-4">
+                <h1 class="font-nature text-5xl md:text-6xl text-white tracking-wide drop-shadow-lg">
+                    Dinuka Rathnayake
+                </h1>
+            </div>
+            
+            <!-- Spacer/Actions -->
+            <div class="w-10 lg:w-auto"></div>
+        </header>
+
+        <!-- =========================
+             MAIN SECTIONS
+        ========================== -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-grow">
+
+            <!-- Slogan -->
+            <div class="text-center mb-20 mt-4 animate-fade-in-up">
+                <p class="text-gray-400 uppercase tracking-[0.3em] text-xs md:text-sm font-bold border-b border-neutral-800 inline-block pb-4">
+                    Graphics Designer & Photographer
+                </p>
+            </div>
+
+            <!-- 
+                 SECTION 1: GRAPHIC DESIGN 
+                 Requirement: Photos from album, no names/text under photos.
+            -->
+            <section id="graphics" class="mb-32 scroll-mt-28">
+                <div class="flex items-center gap-4 mb-10">
+                    <div class="h-8 w-1.5 bg-white rounded-full"></div>
+                    <h2 class="text-3xl font-bold text-white tracking-tight">Graphic Design</h2>
+                </div>
+
+                <!-- Masonry Grid -->
+                <div class="masonry-grid">
+                    <!-- Item 1 -->
+                    <div class="masonry-item group relative overflow-hidden rounded-2xl bg-neutral-900 border border-neutral-800 cursor-pointer" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="img/1.png" alt="Design Work" class="w-full h-auto object-cover img-hover-zoom opacity-90 group-hover:opacity-100">
+                    </div>
+                    <!-- Item 2 -->
+                    <div class="masonry-item group relative overflow-hidden rounded-2xl bg-neutral-900 border border-neutral-800 cursor-pointer" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="img/2.png" alt="Design Work" class="w-full h-auto object-cover img-hover-zoom opacity-90 group-hover:opacity-100">
+                    </div>
+                    <!-- Item 3 -->
+                    <div class="masonry-item group relative overflow-hidden rounded-2xl bg-neutral-900 border border-neutral-800 cursor-pointer" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="img/3.png" alt="Design Work" class="w-full h-auto object-cover img-hover-zoom opacity-90 group-hover:opacity-100">
+                    </div>
+                    <!-- Item 4 -->
+                    <div class="masonry-item group relative overflow-hidden rounded-2xl bg-neutral-900 border border-neutral-800 cursor-pointer" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="img/4.png" alt="Design Work" class="w-full h-auto object-cover img-hover-zoom opacity-90 group-hover:opacity-100">
+                    </div>
+                </div>
+
+                <!-- Hidden Album Content (Revealed on click) -->
+                <div id="more-graphics" class="hidden masonry-grid mt-0">
+                    <div class="masonry-item group relative overflow-hidden rounded-2xl bg-neutral-900 border border-neutral-800 cursor-pointer" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=1000&auto=format&fit=crop" alt="Design Work" class="w-full h-auto object-cover img-hover-zoom opacity-90 group-hover:opacity-100">
+                    </div>
+                    <div class="masonry-item group relative overflow-hidden rounded-2xl bg-neutral-900 border border-neutral-800 cursor-pointer" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=1000&auto=format&fit=crop" alt="Design Work" class="w-full h-auto object-cover img-hover-zoom opacity-90 group-hover:opacity-100">
+                    </div>
+                </div>
+
+                <div class="mt-12 text-center">
+                    <button onclick="toggleVisibility('more-graphics', this)" class="bg-white text-black font-bold py-3 px-8 rounded-full hover:bg-gray-200 transition-all active:scale-95 shadow-lg shadow-white/10 uppercase text-sm tracking-wider">
+                        View Graphics Album
+                    </button>
+                </div>
+            </section>
+
+
+            <!-- 
+                 SECTION 2: PHOTOGRAPHY 
+                 Requirement: Photos + Camera Icon & Model text below.
+            -->
+            <section id="photography" class="mb-20 scroll-mt-28">
+                <div class="flex items-center gap-4 mb-10">
+                    <div class="h-8 w-1.5 bg-white rounded-full"></div>
+                    <h2 class="text-3xl font-bold text-white tracking-tight">Photography</h2>
+                </div>
+
+                <!-- Masonry Grid for Photography -->
+                <div class="masonry-grid">
+                    <!-- Photo 1 (Tall) -->
+                    <div class="masonry-item group cursor-pointer" onclick="openLightbox(this.querySelector('.photo-src').src)">
+                        <div class="relative overflow-hidden rounded-2xl bg-neutral-900 border border-neutral-800 mb-3">
+                            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=1000&auto=format&fit=crop" alt="Photography" class="photo-src w-full h-auto object-cover img-hover-zoom opacity-90 group-hover:opacity-100">
+                        </div>
+                        <div class="flex items-center gap-2 text-neutral-400 px-1">
+                            <i class="fas fa-camera text-xs"></i>
+                            <span class="text-xs font-medium tracking-wide uppercase">Samsung S24</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Photo 2 (Wide) -->
+                    <div class="masonry-item group cursor-pointer" onclick="openLightbox(this.querySelector('.photo-src').src)">
+                        <div class="relative overflow-hidden rounded-2xl bg-neutral-900 border border-neutral-800 mb-3">
+                            <img src="https://images.unsplash.com/photo-1497436072909-60f360e1d4b0?q=80&w=1000&auto=format&fit=crop" alt="Photography" class="photo-src w-full h-auto object-cover img-hover-zoom opacity-90 group-hover:opacity-100">
+                        </div>
+                        <div class="flex items-center gap-2 text-neutral-400 px-1">
+                            <i class="fas fa-camera text-xs"></i>
+                            <span class="text-xs font-medium tracking-wide uppercase">Sony A7III</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Photo 3 -->
+                    <div class="masonry-item group cursor-pointer" onclick="openLightbox(this.querySelector('.photo-src').src)">
+                        <div class="relative overflow-hidden rounded-2xl bg-neutral-900 border border-neutral-800 mb-3">
+                            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1000&auto=format&fit=crop" alt="Photography" class="photo-src w-full h-auto object-cover img-hover-zoom opacity-90 group-hover:opacity-100">
+                        </div>
+                        <div class="flex items-center gap-2 text-neutral-400 px-1">
+                            <i class="fas fa-camera text-xs"></i>
+                            <span class="text-xs font-medium tracking-wide uppercase">Canon R5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hidden Album Content -->
+                <div id="more-photos" class="hidden masonry-grid mt-0">
+                    <!-- Extra Photo 1 -->
+                    <div class="masonry-item group cursor-pointer" onclick="openLightbox(this.querySelector('.photo-src').src)">
+                        <div class="relative overflow-hidden rounded-2xl bg-neutral-900 border border-neutral-800 mb-3">
+                            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1000&auto=format&fit=crop" alt="Photography" class="photo-src w-full h-auto object-cover img-hover-zoom opacity-90 group-hover:opacity-100">
+                        </div>
+                        <div class="flex items-center gap-2 text-neutral-400 px-1">
+                            <i class="fas fa-camera text-xs"></i>
+                            <span class="text-xs font-medium tracking-wide uppercase">Samsung S24</span>
+                        </div>
+                    </div>
+                    <!-- Extra Photo 2 -->
+                    <div class="masonry-item group cursor-pointer" onclick="openLightbox(this.querySelector('.photo-src').src)">
+                        <div class="relative overflow-hidden rounded-2xl bg-neutral-900 border border-neutral-800 mb-3">
+                            <img src="https://images.unsplash.com/photo-1501854140884-074bf8373406?q=80&w=1000&auto=format&fit=crop" alt="Photography" class="photo-src w-full h-auto object-cover img-hover-zoom opacity-90 group-hover:opacity-100">
+                        </div>
+                        <div class="flex items-center gap-2 text-neutral-400 px-1">
+                            <i class="fas fa-camera text-xs"></i>
+                            <span class="text-xs font-medium tracking-wide uppercase">Fujifilm XT4</span>
+                        </div>
+                    </div>
+                    <!-- Extra Photo 3 -->
+                    <div class="masonry-item group cursor-pointer" onclick="openLightbox(this.querySelector('.photo-src').src)">
+                        <div class="relative overflow-hidden rounded-2xl bg-neutral-900 border border-neutral-800 mb-3">
+                            <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?q=80&w=1000&auto=format&fit=crop" alt="Photography" class="photo-src w-full h-auto object-cover img-hover-zoom opacity-90 group-hover:opacity-100">
+                        </div>
+                        <div class="flex items-center gap-2 text-neutral-400 px-1">
+                            <i class="fas fa-camera text-xs"></i>
+                            <span class="text-xs font-medium tracking-wide uppercase">Sony A7III</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 text-center">
+                    <button onclick="toggleVisibility('more-photos', this)" class="bg-white text-black font-bold py-3 px-8 rounded-full hover:bg-gray-200 transition-all active:scale-95 shadow-lg shadow-white/10 uppercase text-sm tracking-wider">
+                        View Photo Album
+                    </button>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- =========================
+             FOOTER / CONTACT
+             Includes clickable social links and contact info.
+        ========================== -->
+        <footer id="contact" class="w-full bg-neutral-900 py-20 px-4 border-t border-neutral-800 mt-auto relative overflow-hidden">
+            <div class="max-w-4xl mx-auto text-center relative z-10">
+                
+                <h3 class="font-nature text-5xl md:text-7xl text-white mb-10 drop-shadow-md">Get in Touch</h3>
+                
+                <div class="flex flex-col gap-4 mb-14 text-lg">
+                    <p class="font-bold text-2xl mb-2 text-white">Dinuka Rathnayake</p>
+                    <a href="mailto:dinuka@example.com" class="text-gray-400 hover:text-white transition flex items-center justify-center gap-2">
+                        <i class="fas fa-envelope"></i> dinuka@example.com
+                    </a>
+                    <a href="tel:+94726088956" class="text-gray-400 hover:text-white transition flex items-center justify-center gap-2">
+                        <i class="fas fa-phone"></i> +94 72 608 8956
+                    </a>
+                </div>
+
+                <!-- Social Media (Circular White Buttons) -->
+                <div class="flex justify-center gap-6 flex-wrap">
+                    <a href="#" class="w-14 h-14 bg-white rounded-full flex items-center justify-center text-black hover:scale-110 transition-transform duration-300">
+                        <i class="fab fa-facebook-f text-2xl"></i>
+                    </a>
+                    <a href="#" class="w-14 h-14 bg-white rounded-full flex items-center justify-center text-black hover:scale-110 transition-transform duration-300">
+                        <i class="fab fa-instagram text-2xl"></i>
+                    </a>
+                    <a href="#" class="w-14 h-14 bg-white rounded-full flex items-center justify-center text-black hover:scale-110 transition-transform duration-300">
+                        <i class="fab fa-tiktok text-2xl"></i>
+                    </a>
+                    <a href="https://wa.me/94726088956" class="w-14 h-14 bg-white rounded-full flex items-center justify-center text-black hover:scale-110 transition-transform duration-300">
+                        <i class="fab fa-whatsapp text-2xl"></i>
+                    </a>
+                </div>
+
+                <p class="text-neutral-600 text-sm mt-20 font-ui">
+                    © 2026 Dinuka Rathnayake. All rights reserved.
+                </p>
+            </div>
+        </footer>
+        
+    </div> <!-- End Main Content Wrapper -->
+
+    <!-- =========================
+         FLOATING BOOKING BUTTON
+         Requirement: Floating button -> asks name, date, occasion -> sends WhatsApp
+    ========================== -->
+    <button onclick="openBookingModal()" class="fixed bottom-6 right-6 bg-white text-black font-bold py-4 px-6 rounded-full shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:scale-105 active:scale-95 transition-all z-40 flex items-center gap-2 animate-bounce-slow">
+        <i class="fas fa-calendar-check text-xl"></i>
+        <span>Book Now</span>
+    </button>
+
+    <!-- BOOKING MODAL (Hidden by default) -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center px-4">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/90 backdrop-blur-sm" onclick="closeBookingModal()"></div>
+        
+        <!-- Modal Content -->
+        <div class="relative bg-neutral-900 border border-neutral-700 w-full max-w-md p-8 rounded-3xl shadow-2xl">
+            <button onclick="closeBookingModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            
+            <h3 class="text-2xl font-bold text-white mb-6 text-center">Book a Session</h3>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1">Your Name</label>
+                    <input type="text" id="bookName" placeholder="Enter your name" 
+                           class="w-full bg-black border border-neutral-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white transition">
+                </div>
+                
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1">Date</label>
+                    <input type="date" id="bookDate" 
+                           class="w-full bg-black border border-neutral-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white transition [color-scheme:dark]">
+                </div>
+
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1">Occasion / Event Type</label>
+                    <input type="text" id="bookOccasion" placeholder="Wedding, Portrait, Event..." 
+                           class="w-full bg-black border border-neutral-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-white transition">
+                </div>
+
+                <button onclick="sendWhatsAppBooking()" 
+                        class="w-full bg-white text-black font-bold py-4 rounded-xl mt-4 hover:bg-gray-200 transition transform active:scale-95">
+                    Send Request via WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX MODAL (Image Full Screen) -->
+    <div id="lightbox-modal" class="fixed inset-0 z-[60] hidden flex items-center justify-center bg-black/95 backdrop-blur-xl transition-opacity duration-300" onclick="closeLightbox()">
+        <button class="absolute top-4 right-4 text-white hover:text-gray-300 z-50 p-4">
+            <i class="fas fa-times text-3xl"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="Full View" class="max-h-[90vh] max-w-[90vw] object-contain rounded-lg shadow-2xl">
+    </div>
+
+    <!-- =========================
+         JAVASCRIPT LOGIC
+    ========================== -->
+    <script>
+        // Toggle Sidebar (Mobile)
+        function toggleMenu() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            
+            // Check current state
+            const isHidden = sidebar.classList.contains('-translate-x-full');
+
+            if (isHidden) {
+                // Open Sidebar
+                sidebar.classList.remove('-translate-x-full'); 
+                overlay.classList.remove('hidden'); 
+                document.body.style.overflow = 'hidden'; // Stop background scrolling
+            } else {
+                // Close Sidebar
+                sidebar.classList.add('-translate-x-full'); 
+                overlay.classList.add('hidden'); 
+                document.body.style.overflow = 'auto'; // Resume scrolling
+            }
+        }
+
+        // Helper to close menu when a link is clicked (Better Mobile UX)
+        function closeMenuOnMobile() {
+            if (window.innerWidth < 1024) { // Only on mobile/tablet
+                toggleMenu(); 
+            }
+        }
+
+        // Toggle Album Visibility (Load More / Show Less)
+        function toggleVisibility(elementId, button) {
+            const element = document.getElementById(elementId);
+            
+            if (element.classList.contains('hidden')) {
+                element.classList.remove('hidden');
+                button.textContent = "Show Less";
+            } else {
+                element.classList.add('hidden');
+                if(elementId === 'more-graphics') {
+                    button.textContent = "View Graphics Album";
+                } else {
+                    button.textContent = "View Photo Album";
+                }
+            }
+        }
+
+        // Booking Modal Functions
+        function openBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Lightbox Functions
+        function openLightbox(imageSrc) {
+            const modal = document.getElementById('lightbox-modal');
+            const img = document.getElementById('lightbox-img');
+            img.src = imageSrc;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Send Booking Data to WhatsApp
+        function sendWhatsAppBooking() {
+            const name = document.getElementById('bookName').value.trim();
+            const date = document.getElementById('bookDate').value;
+            const occasion = document.getElementById('bookOccasion').value.trim();
+
+            if (!name || !date || !occasion) {
+                alert("Please fill in all fields before sending.");
+                return;
+            }
+
+            const phoneNumber = "94726088956";
+            // Formatting the message for WhatsApp
+            const message = `*Booking Request*%0A%0AHello Dinuka,%0AI would like to book a session.%0A%0A👤 *Name:* ${name}%0A📅 *Date:* ${date}%0A🎉 *Occasion:* ${occasion}`;
+            
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
+
+            window.open(whatsappUrl, '_blank');
+            closeBookingModal();
+        }
+    </script>
+</body>
+</html>
